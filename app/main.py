@@ -15,6 +15,8 @@ from app.models.user import USERS_COLLECTION
 from app.routers.auth import router as auth_router
 from app.routers.todos import router as todos_router
 
+import utils.transport
+import utils.session
 settings = get_settings()
 BASE_DIR = Path(__file__).resolve().parent
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
@@ -46,6 +48,7 @@ def render_template(request: Request, template_name: str) -> HTMLResponse:
     context = {
         "request": request,
         "app_name": settings.app_name,
+        "static_version": settings.static_asset_version,
     }
     # Starlette changed TemplateResponse signature in newer releases.
     try:
